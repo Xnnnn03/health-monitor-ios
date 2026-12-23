@@ -1,0 +1,45 @@
+name: HealthMonitor
+options:
+  bundleIdPrefix: com.health
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+
+targets:
+  HealthMonitor:
+    type: application
+    platform: iOS
+    sources:
+      - path: HealthMonitor
+        excludes:
+          - "Info.plist"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.health.monitor
+        PRODUCT_NAME: HealthMonitor
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: HealthMonitor/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_BITCODE: NO
+    info:
+      path: HealthMonitor/Info.plist
+      properties:
+        CFBundleDisplayName: 健康监测
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIUserInterfaceStyle: Light
+        NSMotionUsageDescription: 读取手机计步数据，用来统计你每天走了多少步。
+        NSCameraUsageDescription: 用后置摄像头和闪光灯测量心率，画面不会被保存或上传。
+        NSHealthShareUsageDescription: 读取健康 App 中的步数、心率、睡眠和体重，用于生成健康分。
+        NSHealthUpdateUsageDescription: 把你在本 App 内记录的数据写回健康 App。
+        ITSAppUsesNonExemptEncryption: false
