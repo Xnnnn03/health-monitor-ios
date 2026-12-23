@@ -7,8 +7,14 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
-    timeout-minutes: 60
+    name: build (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # 同时向 arm64 与 intel 队列各投一份，谁先拿到机器就用谁
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
 
     steps:
       - name: 检出代码
@@ -19,6 +25,7 @@ jobs:
 
       - name: 安装 XcodeGen
         run: |
+          export HOMEBREW_NO_AUTO_UPDATE=1
           if command -v xcodegen >/dev/null 2>&1; then
             xcodegen --version
           else
@@ -51,6 +58,6 @@ jobs:
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
-          name: HealthMonitor-ipa
+          name: HealthMonitor-ipa-${{ matrix.os }}
           path: HealthMonitor.ipa
           retention-days: 30
