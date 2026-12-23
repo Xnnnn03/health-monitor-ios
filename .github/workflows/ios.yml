@@ -7,8 +7,8 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
-    timeout-minutes: 40
+    runs-on: macos-13
+    timeout-minutes: 60
 
     steps:
       - name: 检出代码
@@ -18,7 +18,12 @@ jobs:
         run: xcodebuild -version
 
       - name: 安装 XcodeGen
-        run: brew install xcodegen
+        run: |
+          if command -v xcodegen >/dev/null 2>&1; then
+            xcodegen --version
+          else
+            brew install xcodegen
+          fi
 
       - name: 生成 Xcode 工程
         run: xcodegen generate
